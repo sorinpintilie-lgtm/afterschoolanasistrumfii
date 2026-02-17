@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afterschool Ana și Ștrumfii - Locul unde copiii se simt ca acasă</title>
+  <meta name="description" content="Afterschool Ana și Ștrumfii Sector 6 și 5. Program educațional complet, limbi străine, ateliere creative și mâncare proaspătă. Înscrieri deschise!" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: "#2196F3",
+              darkBlue: "#1565C0",
+              yellow: "#FFEB3B",
+              orange: "#FF9800",
+              red: "#F44336",
+              green: "#4CAF50",
+              cream: "#FFF9F0",
+              paper: "#ffffff",
+            },
+          },
+          fontFamily: {
+            sans: ["Nunito", "sans-serif"],
+            display: ['"Baloo 2"', "cursive", "sans-serif"],
+          },
+          boxShadow: {
+            playful: "4px 4px 0px 0px rgba(33, 150, 243, 0.2)",
+            "playful-hover": "7px 7px 0px 0px rgba(33, 150, 243, 0.3)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --promo-height: 40px;
+      --header-height: 84px;
+    }
+
+    body {
+      background-color: #fff9f0;
+      background-image: radial-gradient(#e1f5fe 2px, transparent 2px),
+        radial-gradient(#e1f5fe 2px, transparent 2px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      color: #4a5568;
+      padding-top: 0;
+    }
+
+    /* --- PROMO BAR --- */
+    .promo-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(var(--promo-height) + env(safe-area-inset-top));
+      background: #ffc107;
+      color: #374151;
+      z-index: 9000;
+      padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      font-family: "Nunito", sans-serif;
+      font-size: 13px;
+      line-height: var(--promo-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-content {
+      width: 100%;
+      max-width: 1240px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .promo-desktop {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .promo-mobile {
+      display: none;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 768px) {
+      .promo-desktop {
+        display: none;
+      }
+      .promo-mobile {
+        display: flex;
+      }
+    }
+
+    .btn-promo {
+      background-color: #2196f3;
+      color: white !important;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      margin-top: 7px;
+    }
+
+    /* Header sits UNDER the promo bar */
+    .site-header {
+      top: calc(var(--promo-height) + env(safe-area-inset-top));
+      z-index: 9500;
+    }
+
+    /* Main content starts under promo + header */
+    .site-main {
+      padding-top: calc(
+        var(--promo-height) + env(safe-area-inset-top) + var(--header-height)
+      );
+    }
+
+    /* --- STICKERS & ANIMATIONS --- */
+    .sticker-icon {
+      filter: drop-shadow(3px 3px 0px rgba(0, 0, 0, 0.1));
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sticker-icon:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    .animate-float {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* --- SMURF MASCOT STYLING --- */
+    .smurf-mascot-container {
+      position: relative;
+      margin-top: 50px;
+    }
+
+    .smurf-mascot-img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      position: absolute;
+      top: -70px;
+      right: 20px;
+      z-index: 20;
+      filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.1));
+      transition: transform 0.3s ease;
+    }
+
+    .smurf-mascot-container:hover .smurf-mascot-img {
+      transform: translateY(-10px) rotate(5deg) scale(1.1);
+    }
+
+    /* --- SCROLLBAR HIDE (For Mobile Pricing) --- */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* --- COMPONENTS --- */
+    .btn-primary {
+      background: #2196f3;
+      color: white;
+      box-shadow: 0 4px 0 #1565c0;
+      transition: all 0.1s;
+    }
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #1565c0;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #475569;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 4px 0 #e2e8f0;
+      transition: all 0.1s;
+    }
+    .btn-secondary:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #e2e8f0;
+    }
+
+    /* --- WAVE DIVIDERS (FIXED) --- */
+    .wave-container {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: 2;
+    }
+
+    .wave-svg {
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 60px;
+    }
+    @media (min-width: 768px) {
+      .wave-svg {
+        height: 100px;
+      }
+    }
+
+    .wave-svg-hero {
+      height: 25px;
+    }
+    @media (min-width: 768px) {
+      .wave-svg-hero {
+        height: 50px;
+      }
+    }
+
+    /* --- MOBILE MENU (FULL SCREEN OVERLAY) --- */
+    #mobileMenu {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: white;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      overscroll-behavior: contain;
+    }
+    #mobileMenu.open {
+      transform: translateX(0);
+    }
+    #mobileMenu.closed {
+      transform: translateX(100%);
+    }
+
+    /* --- GALLERY LIGHTBOX --- */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 25000;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #lightboxImg {
+      max-width: min(92vw, 1100px);
+      max-height: 78vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body class="overflow-x-hidden font-sans text-slate-600">
+  <div class="promo-bar">
+    <div class="promo-content">
+      <div class="promo-desktop">
+        <span><i class="fas fa-info-circle mr-2"></i> Conținut orientativ • Dezvoltat de
+          <a href="https://sky.ro" target="_blank" class="font-bold hover:underline">sky.ro</a> •
+          <a href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a></span>
+        <a class="btn-promo" href="https://wa.me/40720088880"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a>
+      </div>
+      <div class="promo-mobile">
+        <div class="truncate mr-2">Concept demo sky.ro</div>
+        <div><a href="tel:+40720088880" class="font-bold">+4 0720 088 880</a></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header fixed w-full bg-white/95 backdrop-blur-sm border-b-4 border-brand-blue shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-2 group">
+        <img src="smurf_a.png" class="logo-smurf w-16 h-16 object-contain group-hover:rotate-12 transition-transform" alt="Ana și Ștrumfii" />
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-xl text-slate-800 leading-none">Ana și Ștrumfii</span>
+          <span class="text-xs font-bold text-brand-blue uppercase tracking-wider">Afterschool & Summer School</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex gap-8 font-display font-bold text-slate-600 text-lg items-center">
+        <a href="#acasa" class="hover:text-brand-blue transition-colors">Acasă</a>
+        <a href="#despre" class="hover:text-brand-blue transition-colors">Despre noi</a>
+        <a href="#tarife" class="hover:text-brand-blue transition-colors">Tarife</a>
+        <a href="#activitati" class="hover:text-brand-blue transition-colors">Activități</a>
+        <a href="#galerie" class="hover:text-brand-blue transition-colors">Galerie</a>
+        <a href="#contact" class="hover:text-brand-blue transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex gap-3 items-center">
+        <button onclick="openModal()" class="btn-primary px-6 py-2 rounded-xl font-display font-bold text-lg">Înscrie-te!</button>
+      </div>
+
+      <button id="mobileMenuBtn" class="md:hidden text-3xl text-brand-blue" aria-label="Deschide meniul">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="md:hidden closed flex flex-col px-6 gap-6 font-display font-bold text-xl text-slate-700 overflow-y-auto">
+    <div class="pt-[calc(env(safe-area-inset-top)+24px)]"></div>
+    <button id="closeMenuBtn" class="absolute top-6 right-6 text-4xl text-slate-400" aria-label="Închide meniul">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <img src="smurf_e.png" class="absolute right-4 top-24 w-32 pointer-events-none -z-10 opacity-20" alt="Ștrumf" />
+
+    <a href="#acasa" onclick="toggleMenu()">Acasă</a>
+    <a href="#despre" onclick="toggleMenu()">Despre noi</a>
+    <a href="#tarife" onclick="toggleMenu()">Oferta & tarife</a>
+    <a href="#activitati" onclick="toggleMenu()">Activități</a>
+    <a href="#galerie" onclick="toggleMenu()">Galerie</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <button onclick="toggleMenu(); openModal()" class="btn-primary w-full py-3 rounded-xl mt-4">Programează vizită</button>
+  </div>
+
+  <main class="site-main">
+    <section id="acasa" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="hero.jpg" class="w-full h-full object-cover" alt="Copii fericiți" />
+        <div class="absolute inset-0 bg-white/70 backdrop-blur-[2px]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 text-center mt-10 mb-20">
+        <div class="inline-block bg-white/90 backdrop-blur px-6 py-2 rounded-full border-2 border-brand-blue text-brand-blue font-bold text-sm transform -rotate-2 shadow-sm mb-6 animate-float">
+          <i class="fas fa-star text-brand-yellow"></i> Înscrieri deschise pentru 2026
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-display font-extrabold text-slate-800 leading-tight mb-6">
+          Locul unde copiii se simt ca <span class="text-brand-blue relative inline-block">acasă
+            <svg class="absolute w-full h-4 -bottom-2 left-0 text-brand-yellow" viewBox="0 0 100 10" preserveAspectRatio="none">
+              <path d="M0 5 Q 50 15 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+            </svg>
+          </span>
+        </h1>
+
+        <p class="text-xl md:text-2xl text-slate-700 font-bold max-w-3xl mx-auto leading-relaxed mb-10">
+          Nu căutăm numai performanță, ci cultivăm pasiuni! Oferim un program educațional complet, masă caldă și multă joacă într-un mediu sigur.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#contact" class="btn-primary px-10 py-4 rounded-2xl font-display font-bold text-xl flex items-center justify-center gap-2 shadow-lg transform hover:scale-105 transition-transform">
+            <i class="fas fa-paper-plane"></i> Contactează-ne
+          </a>
+          <a href="#tarife" class="bg-white text-slate-700 border-2 border-white hover:border-brand-blue px-10 py-4 rounded-2xl font-display font-bold text-xl flex items-center justify-center gap-2 shadow-md transform hover:scale-105 transition-transform">
+            <i class="fas fa-wallet"></i> Vezi prețuri
+          </a>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-12">
+          <span class="bg-green-100 text-green-700 px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 border border-green-200">
+            <i class="fas fa-check-circle"></i> Teme incluse
+          </span>
+          <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 border border-blue-200">
+            <i class="fas fa-check-circle"></i> Mâncare bio
+          </span>
+          <span class="bg-orange-100 text-orange-700 px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 border border-orange-200">
+            <i class="fas fa-check-circle"></i> Ateliere creative
+          </span>
+        </div>
+      </div>
+
+      <div class="wave-container bottom-0">
+        <svg class="wave-svg wave-svg-hero text-brand-cream fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section class="py-10 border-b-4 border-slate-100/50">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center group">
+          <div class="w-16 h-16 mx-auto bg-blue-50 text-brand-blue rounded-2xl flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-800">Profesori</h3>
+          <p class="text-sm text-slate-500">Calificați & iubitori</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-16 h-16 mx-auto bg-yellow-50 text-brand-yellow rounded-2xl flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-800">Program</h3>
+          <p class="text-sm text-slate-500">7:30 - 18:30</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-16 h-16 mx-auto bg-green-50 text-brand-green rounded-2xl flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-800">Ateliere</h3>
+          <p class="text-sm text-slate-500">Creative & incluse</p>
+        </div>
+
+        <div class="text-center group">
+          <div class="w-16 h-16 mx-auto bg-red-50 text-brand-red rounded-2xl flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+            <i class="fas fa-video"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slate-800">Siguranță</h3>
+          <p class="text-sm text-slate-500">Mediu supravegheat</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="despre" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+        <div class="w-full md:w-1/3 relative mx-auto">
+          <div class="absolute top-0 left-0 w-full h-full bg-brand-yellow rounded-full filter blur-3xl opacity-20"></div>
+          <div class="relative z-10 bg-white p-4 rounded-[3rem] shadow-xl rotate-3">
+            <img src="about.jpg" class="rounded-[2.5rem] w-full h-auto" alt="Copil citind" />
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2">
+          <h4 class="text-brand-blue font-bold uppercase tracking-widest mb-2">Despre noi</h4>
+          <h2 class="text-4xl font-display font-bold text-slate-800 mb-6">O echipă tânără cu suflet mare</h2>
+
+          <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+            Suntem o echipă tânără și ambițioasă care își propune să fie alături de copii pentru a-i ajuta să-și îmbunătățească rezultatele școlare și să se autodescopere.
+          </p>
+
+          <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+            La <strong>"Ana și Ștrumfii"</strong>, mâncarea este proaspăt pregătită în bucătăria proprie, iar activitățile extracurriculare sunt menite să dezvolte armonios corpul și mintea.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+              <div class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-xl">O</div>
+              <div>
+                <p class="font-display font-bold text-slate-800">Oana Blanete</p>
+                <p class="text-sm text-slate-500">Director General & Învățătoare</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+              <div class="w-12 h-12 rounded-full bg-brand-yellow text-white flex items-center justify-center font-bold text-xl">A</div>
+              <div>
+                <p class="font-display font-bold text-slate-800">Ana-Maria Diaconița</p>
+                <p class="text-sm text-slate-500">Profesor Învățământ Primar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tarife" class="py-20 px-4 bg-brand-blue relative">
+      <div class="wave-container top-0 rotate-180 -mt-[1px]">
+        <svg class="wave-svg text-brand-cream fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto relative z-10 pt-10">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">Programe & tarife</h2>
+          <p class="text-blue-100 text-lg max-w-2xl mx-auto">
+            Alege pachetul potrivit pentru copilul tău. Toate opțiunile includ masă și activități.
+          </p>
+        </div>
+
+        <div class="flex flex-nowrap md:grid md:grid-cols-3 gap-8 overflow-x-auto pb-8 -mx-4 px-4 md:overflow-visible md:pb-0 md:mx-0 md:px-0 snap-x no-scrollbar">
+          <div class="min-w-[85%] md:min-w-0 snap-center bg-white rounded-3xl p-8 shadow-2xl transform hover:-translate-y-2 transition-transform duration-300">
+            <div class="text-center border-b-2 border-slate-100 pb-6 mb-6">
+              <h3 class="text-2xl font-display font-bold text-slate-800">Before School</h3>
+              <p class="text-slate-500 mb-4">Clasele V - VIII</p>
+              <div class="text-brand-blue font-bold text-4xl">Contact</div>
+              <div class="text-slate-400 text-sm">Pentru preț</div>
+            </div>
+            <ul class="space-y-3 text-slate-600 mb-8">
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Supraveghere teme</li>
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Pregătire concursuri</li>
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Limba română & mate</li>
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Mic dejun & prânz</li>
+            </ul>
+            <button onclick="openModal()" class="w-full btn-secondary py-3 rounded-xl font-bold">Cere detalii</button>
+          </div>
+
+          <div id="popularCard" class="min-w-[85%] md:min-w-0 snap-center bg-white rounded-3xl p-8 shadow-playful border-4 border-brand-yellow transform md:-translate-y-6 relative">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-yellow text-slate-800 px-4 md:px-6 py-1 rounded-full font-bold text-xs md:text-sm uppercase shadow-sm whitespace-nowrap">
+              <span class="md:hidden">Popular</span><span class="hidden md:inline">Cel mai popular</span>
+            </div>
+            <div class="text-center border-b-2 border-slate-100 pb-6 mb-6">
+              <h3 class="text-3xl font-display font-bold text-slate-800">After school</h3>
+              <p class="text-slate-500 mb-4">Program 11:00 - 18:30</p>
+              <div class="text-brand-blue font-bold text-5xl">1950 <span class="text-2xl">RON</span></div>
+              <div class="text-slate-400 text-sm">Pe lună</div>
+            </div>
+            <ul class="space-y-3 text-slate-600 mb-8 font-medium">
+              <li class="flex gap-2"><i class="fas fa-check-circle text-brand-yellow mt-1"></i> <strong>2 mese</strong> / zi + gustări</li>
+              <li class="flex gap-2"><i class="fas fa-check-circle text-brand-yellow mt-1"></i> Efectuarea temelor</li>
+              <li class="flex gap-2"><i class="fas fa-check-circle text-brand-yellow mt-1"></i> Preluare de la școală</li>
+              <li class="flex gap-2"><i class="fas fa-check-circle text-brand-yellow mt-1"></i> <strong>Opționale incluse:</strong></li>
+              <li class="pl-6 text-sm text-slate-500">Engleză, franceză, actorie, dans, pictură</li>
+            </ul>
+            <button onclick="openModal()" class="w-full btn-primary py-4 rounded-xl font-bold text-lg shadow-lg">Înscrie-te acum</button>
+          </div>
+
+          <div class="min-w-[85%] md:min-w-0 snap-center bg-white rounded-3xl p-8 shadow-2xl transform hover:-translate-y-2 transition-transform duration-300">
+            <div class="text-center border-b-2 border-slate-100 pb-6 mb-6">
+              <h3 class="text-2xl font-display font-bold text-slate-800">Summer school</h3>
+              <p class="text-slate-500 mb-4">Program 07:30 - 18:30</p>
+              <div class="text-brand-blue font-bold text-4xl">2100 <span class="text-2xl">RON</span></div>
+              <div class="text-slate-400 text-sm">Pe lună</div>
+            </div>
+            <ul class="space-y-3 text-slate-600 mb-8">
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> <strong>3 mese</strong> / zi</li>
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Ateliere creative</li>
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Activități sportive</li>
+              <li class="flex gap-2"><i class="fas fa-check text-green-500 mt-1"></i> Ieșiri în parc</li>
+            </ul>
+            <button onclick="openModal()" class="w-full btn-secondary py-3 rounded-xl font-bold">Rezervă loc</button>
+          </div>
+        </div>
+
+        <div class="md:hidden text-center text-blue-200 text-sm mt-2 animate-pulse">
+          <i class="fas fa-arrow-left"></i> Glisează pentru mai multe <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <div class="wave-container bottom-0 -mb-[1px]">
+        <svg class="wave-svg text-brand-cream fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section id="activitati" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto pt-10">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-display font-bold text-slate-800">Ce facem zilnic?</h2>
+          <p class="text-lg text-slate-500">Activități incluse în taxa de școlarizare pentru o dezvoltare completă.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="smurf-mascot-container bg-white p-6 rounded-2xl shadow-sm border-b-4 border-red-400 hover:shadow-lg transition-shadow">
+            <img src="smurf_a.png" class="smurf-mascot-img" alt="Ștrumf" />
+            <div class="text-4xl text-red-400 mb-3 mt-4"><i class="fas fa-language"></i></div>
+            <h3 class="font-bold text-lg mb-1">Limbi străine</h3>
+            <p class="text-sm text-slate-500">Engleză & franceză intensiv.</p>
+          </div>
+
+          <div class="smurf-mascot-container bg-white p-6 rounded-2xl shadow-sm border-b-4 border-orange-400 hover:shadow-lg transition-shadow">
+            <img src="smurf_c.png" class="smurf-mascot-img" alt="Ștrumf" />
+            <div class="text-4xl text-orange-400 mb-3 mt-4"><i class="fas fa-paint-brush"></i></div>
+            <h3 class="font-bold text-lg mb-1">Micul picasso</h3>
+            <p class="text-sm text-slate-500">Pictură și arte vizuale.</p>
+          </div>
+
+          <div class="smurf-mascot-container bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-400 hover:shadow-lg transition-shadow">
+            <img src="smurf_d.png" class="smurf-mascot-img" alt="Ștrumf" />
+            <div class="text-4xl text-blue-400 mb-3 mt-4"><i class="fas fa-swimmer"></i></div>
+            <h3 class="font-bold text-lg mb-1">Sport & înot</h3>
+            <p class="text-sm text-slate-500">Mișcare pentru sănătate.</p>
+          </div>
+
+          <div class="smurf-mascot-container bg-white p-6 rounded-2xl shadow-sm border-b-4 border-green-400 hover:shadow-lg transition-shadow">
+            <img src="smurf_b.png" class="smurf-mascot-img" alt="Ștrumf" />
+            <div class="text-4xl text-green-400 mb-3 mt-4"><i class="fas fa-carrot"></i></div>
+            <h3 class="font-bold text-lg mb-1">Micul bucătar</h3>
+            <p class="text-sm text-slate-500">Educație culinară distractivă.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="galerie" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-display font-bold text-slate-800">Galerie Foto</h2>
+          <p class="text-lg text-slate-500">
+            Momente din activitățile noastre, surprinse la afterschool. Apasă pe o poză ca să o vezi mare.
+          </p>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <button
+            class="group relative overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-100"
+            data-gallery="1"
+            data-src="galerie4.jpg"
+            data-alt="Copii la șah, activitate educațională"
+            type="button"
+          >
+            <img
+              class="w-full h-40 md:h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="galerie4.jpg"
+              alt="Copii la șah, activitate educațională"
+            />
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-black/20"></div>
+            <div class="absolute bottom-3 left-3 text-white text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Vezi</div>
+          </button>
+
+          <button
+            class="group relative overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-100"
+            data-gallery="1"
+            data-src="galerie1.jpg"
+            data-alt="Demonstrație sportivă în curte, copii și instructori"
+            type="button"
+          >
+            <img
+              class="w-full h-40 md:h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="galerie1.jpg"
+              alt="Demonstrație sportivă în curte, copii și instructori"
+            />
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-black/20"></div>
+            <div class="absolute bottom-3 left-3 text-white text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Vezi</div>
+          </button>
+
+          <button
+            class="group relative overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-100"
+            data-gallery="1"
+            data-src="galerie2.jpg"
+            data-alt="Atelier culinar, copii pregătesc gustări sănătoase"
+            type="button"
+          >
+            <img
+              class="w-full h-40 md:h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="galerie2.jpg"
+              alt="Atelier culinar, copii pregătesc gustări sănătoase"
+            />
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-black/20"></div>
+            <div class="absolute bottom-3 left-3 text-white text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Vezi</div>
+          </button>
+
+          <button
+            class="group relative overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-100"
+            data-gallery="1"
+            data-src="galerie3.jpg"
+            data-alt="Activitate de grup, copii lucrează împreună la un proiect"
+            type="button"
+          >
+            <img
+              class="w-full h-40 md:h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+              src="galerie3.jpg"
+              alt="Activitate de grup, copii lucrează împreună la un proiect"
+            />
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-black/20"></div>
+            <div class="absolute bottom-3 left-3 text-white text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">Vezi</div>
+          </button>
+        </div>
+
+        <div class="text-center mt-8 text-sm text-slate-500">
+          <i class="fas fa-hand-pointer mr-1"></i> Tap pe poză • Swipe stânga/dreapta în fullscreen
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-4 border-t border-slate-200/50 relative">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10 relative">
+        <div class="w-full md:w-1/2">
+          <img src="mancare.jpg" class="rounded-3xl shadow-playful rotate-1 border-4 border-white" alt="Mâncare sănătoasă" />
+        </div>
+
+        <div class="w-full md:w-1/2 relative">
+          <img src="smurf_b.png" class="absolute w-24 md:w-36 -bottom-8 right-0 md:right-4 z-20 animate-float" style="filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));" alt="Ștrumf" />
+
+          <h2 class="text-3xl font-display font-bold text-slate-800 mb-4">Mâncare ca la mama acasă</h2>
+          <p class="text-slate-600 mb-4">
+            Credem că o minte sănătoasă are nevoie de un corp sănătos. De aceea, avem bucătărie proprie unde pregătim zilnic meniuri echilibrate, bogate în vitamine și fără prăjeli.
+          </p>
+          <ul class="space-y-2 font-medium text-slate-700">
+            <li><i class="fas fa-check text-green-500 mr-2"></i> Meniu avizat de nutriționist</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i> Ingrediente proaspete</li>
+            <li><i class="fas fa-check text-green-500 mr-2"></i> Gustări de fructe zilnic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-brand-blue rounded-[3rem] p-1 shadow-2xl">
+          <div class="bg-white rounded-[2.9rem] p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-yellow rounded-full opacity-20"></div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+              <div>
+                <h2 class="text-4xl font-display font-bold text-slate-800 mb-6">Hai să ne cunoaștem!</h2>
+                <p class="text-slate-600 mb-8">Te așteptăm la o vizită în una dintre locațiile noastre din sectorul 6.</p>
+
+                <div class="space-y-6">
+                  <div class="flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl shrink-0">
+                      <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-800">Sediul 1 (Ghencea)</h4>
+                      <p class="text-slate-500 text-sm">Prelungirea Ghencea nr. 255A, Sector 6</p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-xl shrink-0">
+                      <i class="fas fa-map-pin"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-800">Sediul 2 (Valea Furcii)</h4>
+                      <p class="text-slate-500 text-sm">Strada Pădurețu 45-47 / Drumul Valea Furcii 100-102</p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-xl shrink-0">
+                      <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-800">Telefoane</h4>
+                      <p class="text-slate-500 text-sm">0768.185.720 / 0760.193.907</p>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-orange-50 text-orange-500 rounded-full flex items-center justify-center text-xl shrink-0">
+                      <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-slate-800">Email</h4>
+                      <p class="text-slate-500 text-sm">anasistrumfii@gmail.com</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 relative">
+                <img src="smurf_e.png" class="form-smurf absolute -top-10 -right-6 w-28 md:w-36 z-20 animate-float" style="filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));" alt="Ștrumf" />
+                <form class="space-y-4">
+                  <h3 class="font-bold text-xl text-slate-800 mb-4">Trimite un mesaj</h3>
+                  <input type="text" placeholder="Numele tău" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-brand-blue outline-none transition-colors" />
+                  <input type="tel" placeholder="Telefon" class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-brand-blue outline-none transition-colors" />
+                  <textarea rows="3" placeholder="Mesajul tău..." class="w-full p-4 rounded-xl border-2 border-slate-200 focus:border-brand-blue outline-none transition-colors"></textarea>
+                  <button class="w-full btn-primary py-4 rounded-xl font-bold text-lg shadow-md">Trimite mesajul</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-800 text-white py-12 px-4 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+      <div class="flex items-center gap-3">
+        <img src="smurf_a.png" class="logo-smurf w-16 h-16 object-contain" alt="Ana și Ștrumfii" />
+        <div>
+          <div class="font-display font-bold text-2xl text-brand-yellow">Ana și Ștrumfii</div>
+          <p class="text-slate-400 text-sm max-w-xs">Program educațional de calitate, acreditat, într-un mediu sigur și iubitor pentru copilul tău.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 text-sm text-slate-300 font-bold">
+        <a href="#acasa" class="hover:text-white">Acasă</a>
+        <a href="#tarife" class="hover:text-white">Tarife</a>
+        <a href="#galerie" class="hover:text-white">Galerie</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
+      </div>
+
+      <div class="text-slate-400 text-xs">
+        <p>&copy; 2026 Afterschool Ana și Ștrumfii.</p>
+        <p class="mt-1 flex items-center justify-center md:justify-start gap-1">
+          Dezvoltat de <a href="https://sky.ro" target="_blank" class="text-white hover:underline">sky.ro</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VISIT MODAL -->
+  <div id="visitModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="bg-white w-full max-w-md mx-4 rounded-3xl p-8 relative shadow-2xl transform scale-95 transition-transform duration-300 border-t-8 border-brand-blue">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-300 hover:text-slate-500" aria-label="Închide">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <h3 class="text-2xl font-display font-bold text-slate-800">Programează o vizită</h3>
+        <p class="text-slate-500 text-sm mt-2">Completează datele și te contactăm noi pentru a stabili detaliile!</p>
+      </div>
+
+      <form class="space-y-3">
+        <input type="text" placeholder="Nume părinte" class="w-full p-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-brand-blue outline-none" />
+        <input type="tel" placeholder="Număr telefon" class="w-full p-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-brand-blue outline-none" />
+        <select class="w-full p-3 bg-slate-50 rounded-xl border border-slate-200 focus:border-brand-blue outline-none text-slate-500">
+          <option>Selectează Locația</option>
+          <option>Sediul 1 - Ghencea</option>
+          <option>Sediul 2 - Valea Furcii</option>
+        </select>
+        <button type="submit" class="w-full btn-primary py-3 rounded-xl font-bold shadow-lg mt-2">Trimite cererea</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" aria-hidden="true">
+    <div class="w-full h-full flex items-center justify-center px-4">
+      <button id="lightboxClose" class="absolute top-6 right-6 text-white/80 hover:text-white text-3xl" aria-label="Închide">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <button id="lightboxPrev" class="absolute left-4 md:left-8 text-white/80 hover:text-white text-3xl md:text-4xl" aria-label="Anterior">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <figure class="relative">
+        <img id="lightboxImg" src="" alt="" class="rounded-2xl shadow-2xl border-4 border-white/10" />
+        <figcaption id="lightboxCaption" class="mt-3 text-center text-white/80 text-sm"></figcaption>
+      </figure>
+
+      <button id="lightboxNext" class="absolute right-4 md:right-8 text-white/80 hover:text-white text-3xl md:text-4xl" aria-label="Următor">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/40768185720" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-3xl shadow-lg hover:scale-110 transition-transform hover:bg-green-600" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    // Menu Logic
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const closeMenuBtn = document.getElementById("closeMenuBtn");
+
+    function openMenu() {
+      mobileMenu.classList.remove("closed");
+      mobileMenu.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.add("closed");
+      mobileMenu.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function toggleMenu() {
+      if (mobileMenu.classList.contains("closed")) openMenu();
+      else closeMenu();
+    }
+
+    mobileMenuBtn.addEventListener("click", toggleMenu);
+    closeMenuBtn.addEventListener("click", closeMenu);
+
+    // Close menu on ESC
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    // Ensure menu closes after clicking any link inside it
+    mobileMenu.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (el.id !== "closeMenuBtn") closeMenu();
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById("visitModal");
+    const modalContent = modal.querySelector("div");
+
+    window.openModal = function () {
+      modal.classList.remove("opacity-0", "pointer-events-none");
+      setTimeout(() => modalContent.classList.remove("scale-95"), 10);
+    };
+
+    window.closeModal = function () {
+      modalContent.classList.add("scale-95");
+      setTimeout(() => modal.classList.add("opacity-0", "pointer-events-none"), 300);
+    };
+
+    // Close modal on click outside
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Scroll to middle price card on mobile
+    if (window.innerWidth < 768) {
+      setTimeout(() => {
+        const popularCard = document.getElementById("popularCard");
+        if (popularCard) {
+          const container = popularCard.parentElement;
+          const cardWidth = popularCard.offsetWidth;
+          const containerWidth = container.offsetWidth;
+          const scrollPosition =
+            popularCard.offsetLeft - containerWidth / 2 + cardWidth / 2;
+          container.scrollLeft = scrollPosition;
+        }
+      }, 100);
+    }
+
+    // --- Gallery Lightbox Logic ---
+    const galleryButtons = Array.from(
+      document.querySelectorAll('[data-gallery="1"]')
+    );
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lbClose = document.getElementById("lightboxClose");
+    const lbPrev = document.getElementById("lightboxPrev");
+    const lbNext = document.getElementById("lightboxNext");
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+
+    function setLightbox(index) {
+      const btn = galleryButtons[index];
+      if (!btn) return;
+
+      currentIndex = index;
+
+      const src = btn.getAttribute("data-src");
+      const alt = btn.getAttribute("data-alt") || "";
+
+      lightboxImg.src = src;
+      lightboxImg.alt = alt;
+      lightboxCaption.textContent = alt;
+    }
+
+    function openLightbox(index) {
+      setLightbox(index);
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function prevImage() {
+      const next =
+        (currentIndex - 1 + galleryButtons.length) % galleryButtons.length;
+      setLightbox(next);
+    }
+
+    function nextImage() {
+      const next = (currentIndex + 1) % galleryButtons.length;
+      setLightbox(next);
+    }
+
+    galleryButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => openLightbox(idx));
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      prevImage();
+    });
+    lbNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      nextImage();
+    });
+
+    // Click outside image closes
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // Keyboard controls for lightbox
+    window.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") prevImage();
+      if (e.key === "ArrowRight") nextImage();
+    });
+
+    // Swipe (mobile) for lightbox
+    lightbox.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    lightbox.addEventListener(
+      "touchend",
+      (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const dx = endX - touchStartX;
+
+        if (Math.abs(dx) > 40) {
+          if (dx > 0) prevImage();
+          else nextImage();
+        }
+      },
+      { passive: true }
+    );
+  </script>
+</body>
+</html>
